@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CODE HUNTER PHANTOM | Cyber Command Center</title>
+
+    <meta
+        name="description"
+        content="CODE HUNTER PHANTOM localhost-only cyber deception and threat monitoring dashboard."
+    >
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- =================================
+         MAIN HEADER
+    ================================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">PH</div>
+
+            <div>
+                <h1>CODE HUNTER PHANTOM</h1>
+                <p>CYBER DECEPTION COMMAND CENTER</p>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-indicator"></span>
+            SYSTEM ONLINE
+
+            <span class="version">VERSION 1.4</span>
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         MAIN CONTAINER
+    ================================== -->
+
+    <main class="container">
+
+
+        <!-- =================================
+             SYSTEM OVERVIEW
+        ================================== -->
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <h2>SYSTEM OVERVIEW</h2>
+                <span>LIVE MONITORING</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">
+                        TOTAL EVENTS
+                    </span>
+
+                    <strong id="total">0</strong>
+
+                    <small>Recorded security events</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <span class="stat-label">
+                        HIGH ALERTS
+                    </span>
+
+                    <strong id="high">0</strong>
+
+                    <small>High severity events</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <span class="stat-label">
+                        HONEYPOT EVENTS
+                    </span>
+
+                    <strong id="hp">0</strong>
+
+                    <small>Decoy interactions</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <span class="stat-label">
+                        HONEYTOKEN EVENTS
+                    </span>
+
+                    <strong id="honey">0</strong>
+
+                    <small>Canary token activity</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             THREAT INTELLIGENCE
+        ================================== -->
+
+        <section class="panel threat-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>THREAT INTELLIGENCE</h2>
+
+                    <p>
+                        PHANTOM ENGINE v1.4
+                    </p>
+                </div>
+
+                <span class="engine-label">
+                    RULE-BASED ANALYSIS
+                </span>
+
+            </div>
+
+
+            <!-- Threat Summary -->
+
+            <div class="threat-layout">
+
+                <div class="threat-status-card">
+
+                    <span class="stat-label">
+                        OVERALL THREAT LEVEL
+                    </span>
+
+                    <div
+                        id="threat-level"
+                        class="threat-level low"
+                    >
+                        LOW
+                    </div>
+
+                    <p id="threat-summary">
+                        Waiting for threat intelligence...
+                    </p>
+
+                </div>
+
+
+                <div class="threat-metrics">
+
+                    <div class="metric-box">
+
+                        <span>THREATS</span>
+
+                        <strong id="threat-count">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="metric-box">
+
+                        <span>SOURCE IPs</span>
+
+                        <strong id="threat-ips">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="metric-box">
+
+                        <span>ANALYZED EVENTS</span>
+
+                        <strong id="threat-events">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Threat Rules -->
+
+            <div class="threat-list-section">
+
+                <h3>DETECTED THREAT PATTERNS</h3>
+
+                <div id="threat-list">
+                    <p>Waiting for threat analysis...</p>
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 V1.4 ANALYTICS
+            ================================== -->
+
+            <div class="threat-analytics">
+
+
+                <!-- Risk Scores -->
+
+                <div class="analytics-card">
+
+                    <h3>IP RISK SCORES</h3>
+
+                    <div
+                        id="risk-scores"
+                        class="analytics-content"
+                    >
+                        Waiting for risk analysis...
+                    </div>
+
+                </div>
+
+
+                <!-- Attack Frequency -->
+
+                <div class="analytics-card">
+
+                    <h3>ATTACK FREQUENCY</h3>
+
+                    <div
+                        id="attack-frequency"
+                        class="analytics-content"
+                    >
+                        Waiting for event frequency...
+                    </div>
+
+                </div>
+
+
+                <!-- Classifications -->
+
+                <div class="analytics-card">
+
+                    <h3>THREAT CLASSIFICATIONS</h3>
+
+                    <div
+                        id="threat-classifications"
+                        class="analytics-content"
+                    >
+                        Waiting for classifications...
+                    </div>
+
+                </div>
+
+
+                <!-- Timeline -->
+
+                <div class="analytics-card">
+
+                    <h3>ATTACK TIMELINE</h3>
+
+                    <div
+                        id="attack-timeline"
+                        class="analytics-content"
+                    >
+                        Waiting for timeline...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             INTERACTIVE THREAT MAP
+        ================================== -->
+
+        <section class="panel map-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>INTERACTIVE THREAT MAP</h2>
+
+                    <p>
+                        SOURCE IP VISUALIZATION
+                    </p>
+                </div>
+
+                <span id="map-status">
+                    INITIALIZING MAP...
+                </span>
+
+            </div>
+
+
+            <!-- Map Statistics -->
+
+            <div class="map-stats">
+
+                <div class="map-stat">
+
+                    <span>TOTAL IPs</span>
+
+                    <strong id="map-ip-count">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="map-stat">
+
+                    <span>LOCAL IPs</span>
+
+                    <strong id="map-local-count">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="map-stat">
+
+                    <span>REMOTE IPs</span>
+
+                    <strong id="map-remote-count">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="map-stat">
+
+                    <span>LAST OBSERVED SOURCE</span>
+
+                    <strong id="map-last-ip">
+                        Waiting...
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Map -->
+
+            <div
+                id="threat-map"
+                class="threat-map"
+            ></div>
+
+
+            <!-- Map Activity -->
+
+            <div class="map-activity-section">
+
+                <h3>MAP ACTIVITY</h3>
+
+                <div id="map-activity">
+                    <p>No map activity yet.</p>
+                </div>
+
+            </div>
+
+
+            <p class="map-disclaimer">
+                Public IP geolocation is approximate.
+                Local and private IP addresses are not sent
+                to the external geolocation provider.
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             LIVE SECURITY EVENTS
+        ================================== -->
+
+        <section class="panel events-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>LIVE SECURITY EVENTS</h2>
+
+                    <p>
+                        REAL-TIME EVENT MONITORING
+                    </p>
+                </div>
+
+                <span class="live-label">
+                    LIVE
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="events-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>TIME</th>
+                            <th>EVENT TYPE</th>
+                            <th>SOURCE IP</th>
+                            <th>SEVERITY</th>
+                            <th>SUMMARY</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="events">
+
+                        <tr>
+                            <td colspan="5">
+                                Waiting for security events...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             DECEPTION ASSETS
+        ================================== -->
+
+        <section class="panel deception-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>DECEPTION ASSETS</h2>
+
+                    <p>
+                        CREATE CONTROLLED DECOY RESOURCES
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="deception-grid">
+
+
+                <!-- Credential Decoy -->
+
+                <div class="deception-card">
+
+                    <h3>CREDENTIAL DECOY</h3>
+
+                    <p>
+                        Generate a dummy credential
+                        deception asset.
+                    </p>
+
+                    <button
+                        type="button"
+                        onclick="createItem('credential')"
+                    >
+                        CREATE CREDENTIAL DECOY
+                    </button>
+
+                </div>
+
+
+                <!-- File Decoy -->
+
+                <div class="deception-card">
+
+                    <h3>FILE DECOY</h3>
+
+                    <p>
+                        Generate a dummy file
+                        deception asset.
+                    </p>
+
+                    <button
+                        type="button"
+                        onclick="createItem('file')"
+                    >
+                        CREATE FILE DECOY
+                    </button>
+
+                </div>
+
+
+                <!-- Canary Token -->
+
+                <div class="deception-card">
+
+                    <h3>CANARY TOKEN</h3>
+
+                    <p>
+                        Generate a unique canary URL
+                        for controlled monitoring.
+                    </p>
+
+                    <button
+                        type="button"
+                        onclick="createItem('canary')"
+                    >
+                        CREATE CANARY TOKEN
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Creation Result -->
+
+            <div class="result-section">
+
+                <h3>DECEPTION ASSET RESULT</h3>
+
+                <pre id="result">No asset created yet.</pre>
+
+            </div>
+
+
+            <!-- Token Inventory -->
+
+            <div class="token-section">
+
+                <h3>TOKEN INVENTORY</h3>
+
+                <div id="tokens">
+                    No decoys created yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             AI ANALYST
+        ================================== -->
+
+        <section class="panel ai-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>PHANTOM AI ANALYST</h2>
+
+                    <p>
+                        GROQ-POWERED SECURITY EVENT ANALYSIS
+                    </p>
+                </div>
+
+                <span class="ai-label">
+                    AI ANALYST
+                </span>
+
+            </div>
+
+
+            <div class="ai-content">
+
+                <p>
+                    Analyze recent security events and
+                    generate a defensive incident summary.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="analyze()"
+                >
+                    ANALYZE SECURITY EVENTS
+                </button>
+
+
+                <div
+                    id="analysis"
+                    class="analysis-output"
+                >
+                    AI analysis has not been requested yet.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SYSTEM STATUS
+        ================================== -->
+
+        <section class="panel system-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>SYSTEM STATUS</h2>
+
+                    <p>
+                        LOCALHOST ENVIRONMENT
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="system-grid">
+
+                <div class="system-item">
+
+                    <span>API SERVER</span>
+
+                    <strong class="status-online">
+                        LOCALHOST
+                    </strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>LIVE MONITORING</span>
+
+                    <strong id="live-status">
+                        CONNECTING
+                    </strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>THREAT ENGINE</span>
+
+                    <strong class="status-online">
+                        v1.4
+                    </strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>SSH HONEYPOT</span>
+
+                    <strong>
+                        INTEGRATED
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p class="system-note">
+                Dashboard and honeypot services are intended
+                for localhost-only defensive testing.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+            CODE HUNTER PHANTOM
+            <span>v1.4</span>
+        </div>
+
+        <p>
+            Defensive Cyber Deception and Threat Monitoring
+        </p>
+
+        <small>
+            Localhost-only security research environment.
+        </small>
+
+    </footer>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
