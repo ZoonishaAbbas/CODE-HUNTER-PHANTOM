@@ -1,7 +1,7 @@
 # 👻 CODE HUNTER PHANTOM
 
 ### AI-Powered Cyber Deception & Threat Intelligence Platform
-![Dashboard 1](screenshots/codehunter1.png)
+![Dashboard 1](screenshots/code-hunter1.png)
 
 **Detect. Deceive. Analyze. Defend.**
 
