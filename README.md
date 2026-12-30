@@ -28,8 +28,6 @@ The platform captures security events, analyzes suspicious behavior, calculates 
 - Rejects authentication attempts.
 - Does not store passwords.
 - Does not provide shell access or execute attacker commands.
-![Dashboard 4](screenshots/codehunter4.png)
-
 
 ### 🎭 Web Deception
 - Decoy admin login interface.
