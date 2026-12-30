@@ -1,6 +1,7 @@
 # 👻 CODE HUNTER PHANTOM
 
 ### AI-Powered Cyber Deception & Threat Intelligence Platform
+![Dashboard 1](screenshots/codehunter1.png)
 
 **Detect. Deceive. Analyze. Defend.**
 
@@ -27,18 +28,24 @@ The platform captures security events, analyzes suspicious behavior, calculates 
 - Rejects authentication attempts.
 - Does not store passwords.
 - Does not provide shell access or execute attacker commands.
+![Dashboard 5](screenshots/codehunter5.png)
+
 
 ### 🎭 Web Deception
 - Decoy admin login interface.
 - Captures simulated unauthorized login attempts.
 - Canary URL generation.
 - Tracks interactions with generated deception tokens.
+  ![Dashboard 3](screenshots/codehunter3.png)
+
 
 ### 🧠 AI Threat Analyst
 - Groq-powered AI security analysis.
 - Generates contextual threat assessments.
 - Provides security recommendations.
 - Includes rule-based fallback analysis.
+![Dashboard 6](screenshots/codehunter6.png)
+
 
 ### 📊 Threat Intelligence Engine
 - IP-based activity analysis.
@@ -49,6 +56,7 @@ The platform captures security events, analyzes suspicious behavior, calculates 
 - Attack frequency analysis.
 - Attack timeline.
 - 15-minute, 1-hour, and 24-hour analysis windows.
+![Dashboard 2](screenshots/codehunter2.png)
 
 ### ⚡ Real-Time Cyber Dashboard
 - Live event monitoring through WebSockets.
@@ -58,6 +66,8 @@ The platform captures security events, analyzes suspicious behavior, calculates 
 - Threat classification.
 - Interactive threat map.
 - System and honeypot status.
+
+![Dashboard 3](screenshots/codehunter3.png)
 
 ### 💾 Event Storage
 - SQLite database.
