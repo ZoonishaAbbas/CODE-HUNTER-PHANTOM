@@ -28,7 +28,7 @@ The platform captures security events, analyzes suspicious behavior, calculates 
 - Rejects authentication attempts.
 - Does not store passwords.
 - Does not provide shell access or execute attacker commands.
-![Dashboard 5](screenshots/codehunter5.png)
+![Dashboard 4](screenshots/codehunter4.png)
 
 
 ### 🎭 Web Deception
@@ -36,7 +36,7 @@ The platform captures security events, analyzes suspicious behavior, calculates 
 - Captures simulated unauthorized login attempts.
 - Canary URL generation.
 - Tracks interactions with generated deception tokens.
-  ![Dashboard 3](screenshots/codehunter3.png)
+  ![Dashboard 5](screenshots/codehunter5.png)
 
 
 ### 🧠 AI Threat Analyst
