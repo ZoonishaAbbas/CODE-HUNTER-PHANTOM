@@ -131,7 +131,7 @@ CODE-HUNTER-PHANTOM/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CODE-HUNTER-PHANTOM.git
+git clone https://github.com/ZoonishaAbbas/CODE-HUNTER-PHANTOM.git
 ```
 
 ### 2. Open Project Directory
